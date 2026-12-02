@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ALFA VAPE — витрина ассортимента</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@500;600&family=Manrope:wght@400;500;600;700;800&display=swap">
 <style>
   :root{
     --bg:#0b0a0c;
@@ -40,7 +40,7 @@
     justify-content:center;padding:24px;}
   #gate .box{width:100%;max-width:420px;background:var(--bg-card);border:1px solid var(--accent);
     border-radius:18px;padding:44px 36px;text-align:center;}
-  #gate .num{font-family:'Bebas Neue',sans-serif;font-size:44px;letter-spacing:3px;color:var(--accent);}
+  #gate .num{font-family:'Oswald',sans-serif;font-size:44px;letter-spacing:3px;color:var(--accent);}
   #gate p{font-size:14.5px;line-height:1.7;color:var(--text-muted);margin:18px 0 30px;}
   #gate .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
   #gate button{font-size:14.5px;font-weight:700;padding:14px 26px;border-radius:9px;cursor:pointer;}
@@ -57,7 +57,7 @@
   .hero .glow2{position:absolute;right:60px;bottom:-220px;width:360px;height:360px;border-radius:50%;
     background:radial-gradient(circle,rgba(140,28,63,0.28) 0%,rgba(140,28,63,0) 70%);}
   .hero-content{position:relative;max-width:620px;margin:0 auto;}
-  h1{font-family:'Bebas Neue',sans-serif;font-size:60px;line-height:1.02;letter-spacing:1px;margin:0 0 22px;}
+  h1{font-family:'Oswald',sans-serif;font-size:60px;line-height:1.02;letter-spacing:1px;margin:0 0 22px;}
   .hero p{font-size:16px;line-height:1.7;color:var(--text-muted);max-width:480px;margin:0 auto 20px;}
   .hero .legal{font-size:12px;line-height:1.6;color:var(--text-faint);max-width:480px;margin:0 auto 30px;}
   .cta-row{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;}
@@ -65,7 +65,7 @@
 
   #catalog{padding:70px 64px;}
   .cat-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:28px;flex-wrap:wrap;gap:16px;}
-  .cat-head h2{font-family:'Bebas Neue',sans-serif;font-size:36px;letter-spacing:1px;margin:0;}
+  .cat-head h2{font-family:'Oswald',sans-serif;font-size:36px;letter-spacing:1px;margin:0;}
   .cat-head span{font-size:13.5px;color:var(--text-dim);}
   .tabs{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px;}
   .tab{padding:12px 22px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--text-dim);
@@ -92,7 +92,7 @@
   .card.sold-out .thumb{position:relative;}
   .card.sold-out .thumb img,.card.sold-out .thumb svg{filter:grayscale(1);opacity:0.28;}
   .card.sold-out .thumb::after{content:'НЕТ В НАЛИЧИИ';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-8deg);
-    font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:2px;color:#e05555;border:2px solid #e05555;
+    font-family:'Oswald',sans-serif;font-size:20px;letter-spacing:2px;color:#e05555;border:2px solid #e05555;
     padding:3px 12px 1px;border-radius:6px;background:rgba(11,10,12,0.72);white-space:nowrap;}
   .card.sold-out .name{color:var(--text-dim);text-decoration:line-through;text-decoration-color:rgba(224,85,85,0.7);}
   .card.sold-out .price{color:var(--text-faint);text-decoration:line-through;}
@@ -182,7 +182,7 @@
   .cart-panel{width:100%;max-width:560px;background:var(--bg-card);border:1px solid var(--line);border-radius:18px;
     padding:22px 22px 20px;}
   .cart-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;}
-  .cart-title{font-family:'Bebas Neue',sans-serif;font-size:30px;letter-spacing:1px;line-height:1;}
+  .cart-title{font-family:'Oswald',sans-serif;font-size:30px;letter-spacing:1px;line-height:1;}
   .cart-title span{color:var(--accent);}
   .cart-date{font-size:12px;color:var(--text-dim);margin-top:6px;}
   .cart-close{background:none;border:none;color:var(--text-dim);font-size:24px;cursor:pointer;line-height:1;padding:2px 4px;}
@@ -291,6 +291,75 @@
   @media (prefers-reduced-motion:reduce){
     .card,.card .thumb img{transition:none;}
     .flavor-modal-overlay.open .flavor-modal,.cart-overlay.open .cart-panel{animation:none;}
+  }
+
+  /* ===== Шрифт заголовков: Oswald подставляет кириллицу к Bebas Neue ===== */
+  h1,.cat-head h2,.cart-title{text-transform:uppercase;font-weight:600;}
+  h1{font-size:84px;line-height:0.94;letter-spacing:0.5px;}
+  .cat-head h2{font-size:48px;}
+  html{scroll-behavior:smooth;}
+
+  /* ===== Вход после «18+» ===== */
+  #gate{transition:background .6s ease,opacity .6s ease;perspective:1200px;}
+  #gate .box{transition:transform .6s cubic-bezier(.5,0,.75,0),opacity .45s ease;}
+  #gate.leaving{background:rgba(5,4,5,0);opacity:0;pointer-events:none;}
+  #gate.leaving .box{transform:rotateX(-38deg) translateZ(-260px) translateY(40px);opacity:0;}
+  .h1-line{display:block;overflow:hidden;padding:0.14em 0 0.04em;margin-top:-0.14em;}
+  .h1-line > span{display:inline-block;}
+  .intro .h1-line > span{transform:translateY(105%) rotateX(-40deg);transform-origin:50% 100%;opacity:0;}
+  .intro .hero p,.intro .cta-row{opacity:0;transform:translateY(16px);}
+  .intro-run .h1-line > span{transition:transform 1s cubic-bezier(.16,1,.3,1),opacity .6s ease;}
+  .intro-run .h1-line:nth-child(2) > span{transition-delay:.12s;}
+  .intro-run .hero p{transition:opacity .8s ease .45s,transform .8s cubic-bezier(.16,1,.3,1) .45s;}
+  .intro-run .hero p.legal{transition-delay:.55s;}
+  .intro-run .cta-row{transition:opacity .8s ease .65s,transform .8s cubic-bezier(.16,1,.3,1) .65s;}
+
+  /* ===== Шапка при прокрутке ===== */
+  header{transition:padding .35s ease,box-shadow .35s ease,border-color .35s ease;}
+  header.scrolled{padding-top:12px;padding-bottom:12px;border-color:rgba(140,28,63,0.45);
+    box-shadow:0 10px 30px -18px rgba(140,28,63,0.7);}
+
+  /* ===== Вкладки: переезжающая подсветка ===== */
+  .tabs{position:relative;}
+  .tabs.has-pill .tab.active{background:none;border-color:transparent;}
+  .tab{position:relative;z-index:1;transition:color .3s ease,border-color .3s ease;}
+  .tab:hover{color:var(--text);border-color:rgba(140,28,63,0.6);}
+  .tab-pill{position:absolute;left:0;top:0;z-index:0;border-radius:999px;background:var(--accent);pointer-events:none;
+    box-shadow:0 8px 24px -8px rgba(140,28,63,0.9);
+    transition:transform .55s cubic-bezier(.34,1.4,.5,1),width .55s cubic-bezier(.34,1.4,.5,1),opacity .2s;}
+
+  /* ===== Карточки появляются волной при смене категории ===== */
+  .card.enter{animation:cardIn .7s cubic-bezier(.16,1,.3,1) both;animation-delay:var(--d,0ms);}
+  @keyframes cardIn{from{opacity:0;transform:perspective(900px) rotateX(-18deg) translateY(30px) scale(.96);}to{opacity:1;}}
+  .pick-btn{position:relative;overflow:hidden;transition:border-color .3s,background .3s;}
+  .pick-btn::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;pointer-events:none;
+    background:linear-gradient(100deg,rgba(245,241,234,0) 0%,rgba(245,241,234,0.16) 50%,rgba(245,241,234,0) 100%);
+    transform:skewX(-20deg);transition:left .6s ease;}
+  .pick-btn:hover::after{left:120%;}
+
+  /* ===== Полёт в корзину ===== */
+  .fly{position:fixed;left:0;top:0;z-index:400;pointer-events:none;width:64px;height:64px;margin:-32px 0 0 -32px;
+    display:flex;align-items:center;justify-content:center;will-change:transform,opacity;}
+  .fly img{max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 8px 14px rgba(0,0,0,0.6));}
+  .fly.orb{width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--accent);
+    box-shadow:0 0 18px 4px rgba(140,28,63,0.8);}
+  .cart-count.bump{animation:bump .5s cubic-bezier(.34,1.8,.5,1);}
+  @keyframes bump{0%{transform:scale(1);}35%{transform:scale(1.55);}100%{transform:scale(1);}}
+  .cart-btn.wiggle svg{animation:wiggle .5s ease;}
+  @keyframes wiggle{0%,100%{transform:rotate(0);}25%{transform:rotate(-12deg);}60%{transform:rotate(9deg);}}
+
+  @media (max-width:1000px){
+    h1{font-size:54px;}
+    .cat-head h2{font-size:40px;}
+  }
+  @media (max-width:520px){
+    h1{font-size:44px;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    #gate,#gate .box,.tab-pill,header{transition:none;}
+    .card.enter{animation:none;}
+    .intro .h1-line > span,.intro .hero p,.intro .cta-row{transform:none;opacity:1;}
   }
 </style>
 </head>
@@ -1048,6 +1117,15 @@ render();
   }
   function start(){ if (!raf && !reduce){ prev = 0; raf = requestAnimationFrame(frame); } }
 
+  var gateEl0 = document.getElementById('gate');
+  var grow = gateEl0 && getComputedStyle(gateEl0).display !== 'none' && !reduce ? 0 : 1;
+  var baseDraw = draw;
+  draw = function(){ var r0 = R; R = r0 * grow; baseDraw(); R = r0;
+    if (grow < 1) for (var i = 0; i < N; i++){ items[i].style.opacity = (parseFloat(items[i].style.opacity) * grow).toFixed(2); } };
+  window.__orbitBurst = function(){
+    var t0 = performance.now(); vel = 2.4;
+    (function g(now){ var t = Math.min(1, (now - t0) / 1400); grow = 1 - Math.pow(1 - t, 4); if (t < 1) requestAnimationFrame(g); })(t0);
+  };
   measure(); draw();
   window.addEventListener('resize', function(){ measure(); draw(); });
   if ('IntersectionObserver' in window){
@@ -1080,6 +1158,124 @@ render();
     c.style.setProperty('--my', ((ny + 0.5) * 100).toFixed(1) + '%');
   });
   grid.addEventListener('pointerleave', function(){ if (cur){ reset(cur); cur = null; } });
+})();
+
+// ===== Анимации: вход, вкладки, волна карточек, полёт в корзину, шапка =====
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var body = document.body;
+
+  // заголовок по строкам — для проявления при входе
+  var h1 = document.querySelector('.hero h1');
+  if (h1){
+    var parts = h1.innerHTML.split(/<br\s*\/?>/i);
+    h1.innerHTML = parts.map(function(t){ return '<span class="h1-line"><span>' + t.trim() + '</span></span>'; }).join('');
+  }
+
+  // вход после «Мне есть 18 лет»
+  var gateEl = document.getElementById('gate');
+  var gateVisible = gateEl && getComputedStyle(gateEl).display !== 'none';
+  if (gateVisible && !reduce){
+    body.classList.add('intro');
+    document.getElementById('gate-yes').addEventListener('click', function(){
+      gateEl.style.display = 'flex';          // даём окну красиво уйти
+      gateEl.classList.add('leaving');
+      setTimeout(function(){ gateEl.style.display = 'none'; }, 650);
+      setTimeout(function(){
+        body.classList.add('intro-run');
+        requestAnimationFrame(function(){ body.classList.remove('intro'); });
+        if (window.__orbitBurst) window.__orbitBurst();
+        setTimeout(function(){ body.classList.remove('intro-run'); }, 1800);
+      }, 260);
+    });
+  }
+
+  // шапка при прокрутке
+  var header = document.querySelector('header');
+  function onScroll(){ header.classList.toggle('scrolled', window.scrollY > 24); }
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  // вкладки + волна карточек
+  var pill = document.createElement('div'); pill.className = 'tab-pill';
+  var lastKey = null, pillReady = false;
+  function placePill(){
+    var tabs = document.getElementById('tabs');
+    var act = tabs.querySelector('.tab.active');
+    if (pill.parentNode !== tabs) tabs.insertBefore(pill, tabs.firstChild);
+    tabs.classList.add('has-pill');
+    if (!act){ pill.style.opacity = '0'; return; }
+    if (!pillReady){ pill.style.transition = 'none'; }
+    pill.style.opacity = '1';
+    pill.style.width = act.offsetWidth + 'px';
+    pill.style.height = act.offsetHeight + 'px';
+    pill.style.transform = 'translate(' + act.offsetLeft + 'px,' + act.offsetTop + 'px)';
+    if (!pillReady){ pill.offsetWidth; pill.style.transition = ''; pillReady = true; }
+  }
+  var baseRender = render;
+  render = function(){
+    baseRender();
+    placePill();
+    var key = active + '|' + (searchQuery.trim() ? 'search' : '');
+    if (lastKey !== null && key !== lastKey && !reduce){
+      var cards = document.querySelectorAll('#grid .card');
+      for (var i = 0; i < cards.length && i < 16; i++){
+        cards[i].style.setProperty('--d', (i * 45) + 'ms');
+        cards[i].classList.add('enter');
+      }
+      setTimeout(function(){ for (var j = 0; j < cards.length; j++) cards[j].classList.remove('enter'); }, 1600);
+    }
+    lastKey = key;
+  };
+  render();
+  window.addEventListener('resize', placePill);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(placePill);
+
+  // полёт в корзину
+  var lastClick = null;
+  document.addEventListener('click', function(e){ lastClick = {x: e.clientX, y: e.clientY, t: e.target}; }, true);
+  var baseAdd = cartAdd;
+  cartAdd = function(item, flavor, qty, silent){
+    var r = baseAdd.apply(this, arguments);
+    if (!silent) flyToCart(item);
+    return r;
+  };
+  function flyToCart(item){
+    var cartBtn = document.getElementById('cart-toggle');
+    var count = document.getElementById('cart-count');
+    function pop(){
+      count.classList.remove('bump'); cartBtn.classList.remove('wiggle'); count.offsetWidth;
+      count.classList.add('bump'); cartBtn.classList.add('wiggle');
+    }
+    if (reduce || !lastClick){ pop(); return; }
+    var to = cartBtn.getBoundingClientRect();
+    var tx = to.left + to.width / 2, ty = to.top + to.height / 2;
+    var card = lastClick.t && lastClick.t.closest && lastClick.t.closest('.card');
+    var srcImg = card && card.querySelector('.thumb img');
+    var fly = document.createElement('div');
+    var sx = lastClick.x, sy = lastClick.y;
+    if (srcImg){
+      var ir = srcImg.getBoundingClientRect();
+      sx = ir.left + ir.width / 2; sy = ir.top + ir.height / 2;
+      fly.className = 'fly';
+      var im = document.createElement('img'); im.src = srcImg.currentSrc || srcImg.src; fly.appendChild(im);
+    } else {
+      fly.className = 'fly orb';
+    }
+    body.appendChild(fly);
+    var dur = 750, t0 = performance.now();
+    var cx = (sx + tx) / 2, cy = Math.min(sy, ty) - 160;    // вершина дуги
+    function step(now){
+      var t = Math.min(1, (now - t0) / dur);
+      var e = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+      var x = (1 - e) * (1 - e) * sx + 2 * (1 - e) * e * cx + e * e * tx;
+      var y = (1 - e) * (1 - e) * sy + 2 * (1 - e) * e * cy + e * e * ty;
+      var s = 1 - 0.75 * e;
+      fly.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + s + ') rotate(' + (e * 25) + 'deg)';
+      fly.style.opacity = t > 0.85 ? (1 - t) / 0.15 : 1;
+      if (t < 1) requestAnimationFrame(step); else { fly.remove(); pop(); }
+    }
+    requestAnimationFrame(step);
+  }
 })();
 </script>
 </body>
