@@ -247,6 +247,51 @@
     .grid{grid-template-columns:1fr;}
     .foot-grid{grid-template-columns:1fr;}
   }
+
+  /* ===== 3D: орбита товаров на главном экране ===== */
+  .hero{min-height:800px;}
+  .hero-content{z-index:2;}
+  .hero-content::before{content:"";position:absolute;inset:-60px -90px;z-index:-1;pointer-events:none;
+    background:radial-gradient(ellipse at center,rgba(11,10,12,0.88) 0%,rgba(11,10,12,0.55) 45%,rgba(11,10,12,0) 72%);}
+  .orbit{position:absolute;inset:0;z-index:1;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;}
+  .orbit.dragging{cursor:grabbing;}
+  .orbit-floor{position:absolute;left:50%;top:50%;width:1100px;height:300px;margin:-150px 0 0 -550px;pointer-events:none;
+    border-radius:50%;border:1px solid rgba(140,28,63,0.22);
+    background:radial-gradient(ellipse at center,rgba(140,28,63,0.10) 0%,rgba(140,28,63,0) 65%);}
+  .orbit-item{position:absolute;left:50%;top:50%;width:120px;height:150px;margin:-75px 0 0 -60px;
+    display:flex;align-items:flex-end;justify-content:center;will-change:transform,opacity;pointer-events:none;}
+  .orbit-item img{max-width:100%;max-height:100%;object-fit:contain;mix-blend-mode:lighten;-webkit-user-drag:none;}
+  .orbit-item::after{content:"";position:absolute;left:12%;right:12%;bottom:-10px;height:16px;border-radius:50%;
+    background:radial-gradient(ellipse at center,rgba(140,28,63,0.55) 0%,rgba(140,28,63,0) 70%);}
+
+  /* ===== 3D: наклон карточек за курсором ===== */
+  .card{--rx:0deg;--ry:0deg;--px:0px;--py:0px;--mx:50%;--my:50%;
+    transform:perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));
+    transition:transform .5s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .5s;}
+  .card::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s;
+    background:radial-gradient(circle at var(--mx) var(--my),rgba(140,28,63,0.26) 0%,rgba(140,28,63,0) 55%);}
+  .card .thumb img{transition:transform .5s cubic-bezier(.2,.8,.2,1);}
+  .card.tilting{transition:transform .08s linear,border-color .3s,box-shadow .5s;border-color:rgba(140,28,63,0.55);
+    box-shadow:0 28px 50px -24px rgba(0,0,0,0.9),0 0 0 1px rgba(140,28,63,0.12);}
+  .card.tilting::before{opacity:1;}
+  .card.tilting .thumb img{transform:translate(var(--px),var(--py)) scale(1.09);transition:transform .08s linear;}
+
+  /* ===== 3D: появление окон ===== */
+  .flavor-modal-overlay,.cart-overlay{perspective:1200px;}
+  .flavor-modal-overlay.open .flavor-modal,.cart-overlay.open .cart-panel{animation:panelIn .45s cubic-bezier(.2,.8,.2,1);transform-origin:50% 100%;}
+  @keyframes panelIn{from{opacity:0;transform:rotateX(16deg) translateY(28px) scale(.97);}to{opacity:1;transform:none;}}
+
+  @media (max-width:1000px){
+    .hero{min-height:0;flex-direction:column;flex-wrap:nowrap;gap:0;padding-bottom:20px;}
+    .hero-content::before{inset:-30px -10px;}
+    .orbit{position:relative;inset:auto;width:calc(100% + 48px);margin:10px -24px 0;height:250px;flex-shrink:0;overflow:hidden;}
+    .orbit-floor{width:420px;height:120px;margin:-60px 0 0 -210px;}
+    .orbit-item{width:84px;height:108px;margin:-54px 0 0 -42px;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .card,.card .thumb img{transition:none;}
+    .flavor-modal-overlay.open .flavor-modal,.cart-overlay.open .cart-panel{animation:none;}
+  }
 </style>
 </head>
 <body>
@@ -893,6 +938,149 @@ flavorOverlay.addEventListener('click', function(e){
 });
 
 render();
+
+// ===== 3D: орбита товаров на главном экране =====
+(function(){
+  var hero = document.querySelector('.hero');
+  if (!hero) return;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var orbit = document.createElement('div');
+  orbit.className = 'orbit';
+  orbit.setAttribute('aria-hidden', 'true');
+  orbit.innerHTML = '<div class="orbit-floor"></div>';
+  hero.appendChild(orbit);
+
+  // по нескольку товаров с фото и в наличии из каждой категории
+  var picks = [], per = {liquids:5, disposables:3, pods:2, pouches:2};
+  Object.keys(per).forEach(function(cat){
+    var n = 0;
+    (PRODUCTS[cat] || []).forEach(function(it){
+      if (n < per[cat] && it.img && !isSoldOut(it)){ picks.push(it); n++; }
+    });
+  });
+  // чередуем категории по кругу
+  var buckets = {}; picks.forEach(function(it){ var c = activeCatOf(it); (buckets[c] = buckets[c] || []).push(it); });
+  var mixed = [], more = true;
+  while (more){ more = false; Object.keys(buckets).forEach(function(c){ if (buckets[c].length){ mixed.push(buckets[c].shift()); more = true; } }); }
+  picks = mixed;
+  if (picks.length < 4){ orbit.remove(); return; }
+
+  var items = picks.map(function(it){
+    var el = document.createElement('div');
+    el.className = 'orbit-item';
+    var img = document.createElement('img');
+    img.src = it.img; img.alt = ''; img.loading = 'eager'; img.draggable = false;
+    img.onerror = function(){ el.style.display = 'none'; };
+    el.appendChild(img);
+    orbit.appendChild(el);
+    return el;
+  });
+
+  var floor = orbit.querySelector('.orbit-floor');
+  var N = items.length, angle = 0, vel = 0, auto = 0.11; // рад/с
+  var tiltT = 0, tilt = 0, R = 520, K = 0.4, P = 2400, cx = 0, cy = 0, mobile = false;
+
+  function measure(){
+    var w = orbit.clientWidth, h = orbit.clientHeight;
+    mobile = window.innerWidth <= 1000;
+    cx = w / 2; cy = h / 2;
+    N = mobile ? Math.min(7, items.length) : items.length;
+    items.forEach(function(el, i){ el.style.visibility = i < N ? '' : 'hidden'; });
+    if (mobile){ R = Math.min(165, w * 0.4); K = 0.3; P = 900; }
+    else { R = Math.min(560, w * 0.42); K = 0.4; P = 2400; }
+    floor.style.transform = 'scale(' + (R * 2.08 / floor.offsetWidth) + ',' + (R * 2.08 * K / floor.offsetHeight) + ')';
+  }
+
+  function draw(){
+    var k = K + tilt;
+    for (var i = 0; i < N; i++){
+      var a = angle + i * (Math.PI * 2 / N);
+      var x = Math.sin(a) * R, z = Math.cos(a) * R;
+      var s = P / (P - z);
+      var y = z * k;
+      var depth = (z + R) / (2 * R);           // 0 — дальний, 1 — ближний
+      var el = items[i];
+      el.style.transform = 'translate3d(' + (x * s).toFixed(1) + 'px,' + (y * s).toFixed(1) + 'px,0) ' +
+        'scale(' + (s * (mobile ? 0.95 : 1.05)).toFixed(3) + ') rotateY(' + (-Math.sin(a) * 34).toFixed(1) + 'deg)';
+      el.style.opacity = (0.16 + depth * 0.84).toFixed(2);
+      el.style.zIndex = Math.round(depth * 100);
+    }
+  }
+
+  // перетаскивание — крутим кольцо рукой
+  var dragging = false, lastX = 0, lastT = 0;
+  orbit.addEventListener('pointerdown', function(e){
+    dragging = true; lastX = e.clientX; lastT = performance.now(); vel = 0;
+    orbit.classList.add('dragging');
+    try { orbit.setPointerCapture(e.pointerId); } catch(_){}
+  });
+  orbit.addEventListener('pointermove', function(e){
+    if (!dragging) return;
+    var now = performance.now(), dx = e.clientX - lastX, dt = Math.max(1, now - lastT);
+    var d = dx / (R * 1.6);
+    angle += d; vel = d / dt * 1000;
+    lastX = e.clientX; lastT = now;
+    if (reduce) draw();
+  });
+  function endDrag(){ dragging = false; orbit.classList.remove('dragging'); }
+  orbit.addEventListener('pointerup', endDrag);
+  orbit.addEventListener('pointercancel', endDrag);
+
+  // лёгкий наклон кольца за курсором
+  hero.addEventListener('mousemove', function(e){
+    var r = hero.getBoundingClientRect();
+    tiltT = ((e.clientY - r.top) / r.height - 0.5) * -0.14;
+  });
+  hero.addEventListener('mouseleave', function(){ tiltT = 0; });
+
+  var visible = true, prev = 0, raf = 0;
+  function frame(t){
+    raf = 0;
+    if (!visible || document.hidden) return;
+    var dt = prev ? Math.min(0.05, (t - prev) / 1000) : 0; prev = t;
+    if (!dragging){
+      vel += (auto - vel) * Math.min(1, dt * 1.8);   // инерция возвращается к спокойному вращению
+      angle += vel * dt;
+    }
+    tilt += (tiltT - tilt) * Math.min(1, dt * 4);
+    draw();
+    raf = requestAnimationFrame(frame);
+  }
+  function start(){ if (!raf && !reduce){ prev = 0; raf = requestAnimationFrame(frame); } }
+
+  measure(); draw();
+  window.addEventListener('resize', function(){ measure(); draw(); });
+  if ('IntersectionObserver' in window){
+    new IntersectionObserver(function(en){ visible = en[0].isIntersecting; if (visible) start(); }).observe(hero);
+  }
+  document.addEventListener('visibilitychange', start);
+  start();
+})();
+
+// ===== 3D: наклон карточек за курсором =====
+(function(){
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  var grid = document.getElementById('grid'), cur = null;
+  function reset(c){ c.classList.remove('tilting'); c.style.setProperty('--rx','0deg'); c.style.setProperty('--ry','0deg');
+    c.style.setProperty('--px','0px'); c.style.setProperty('--py','0px'); }
+  grid.addEventListener('pointermove', function(e){
+    if (e.pointerType !== 'mouse') return;
+    var c = e.target.closest && e.target.closest('.card');
+    if (c !== cur){ if (cur) reset(cur); cur = c; }
+    if (!c) return;
+    var r = c.getBoundingClientRect();
+    var nx = (e.clientX - r.left) / r.width - 0.5, ny = (e.clientY - r.top) / r.height - 0.5;
+    c.classList.add('tilting');
+    c.style.setProperty('--rx', (ny * -9).toFixed(2) + 'deg');
+    c.style.setProperty('--ry', (nx * 11).toFixed(2) + 'deg');
+    c.style.setProperty('--px', (nx * 10).toFixed(1) + 'px');
+    c.style.setProperty('--py', (ny * 6 - 4).toFixed(1) + 'px');
+    c.style.setProperty('--mx', ((nx + 0.5) * 100).toFixed(1) + '%');
+    c.style.setProperty('--my', ((ny + 0.5) * 100).toFixed(1) + '%');
+  });
+  grid.addEventListener('pointerleave', function(){ if (cur){ reset(cur); cur = null; } });
+})();
 </script>
 </body>
 </html>
