@@ -1063,13 +1063,16 @@ render();
     cap.className = 'orbit-cap'; cap.textContent = p.cat.label;
     el.appendChild(img); el.appendChild(cap);
     el.addEventListener('click', function(){
+      hovering = false;
       if (justDragged) return;
+      el.blur();
       setActive(p.cat.id);
       document.getElementById('catalog').scrollIntoView({behavior: reduce ? 'auto' : 'smooth'});
     });
-    el.addEventListener('mouseenter', function(){ hovering = true; });
-    el.addEventListener('mouseleave', function(){ hovering = false; });
-    el.addEventListener('focus', function(){ hovering = true; });
+    // пауза только для мыши и клавиатуры: на телефоне касание не должно останавливать карусель
+    el.addEventListener('pointerenter', function(e){ if (e.pointerType === 'mouse') hovering = true; });
+    el.addEventListener('pointerleave', function(e){ if (e.pointerType === 'mouse') hovering = false; });
+    el.addEventListener('focus', function(){ hovering = el.matches(':focus-visible'); });
     el.addEventListener('blur', function(){ hovering = false; });
     orbit.appendChild(el);
     return el;
@@ -1098,7 +1101,7 @@ render();
       var s = P / (P - z);
       var y = z * k;
       var depth = (z + R) / (2 * R);           // 0 — дальний, 1 — ближний
-      var el = items[i], hoverEl = document.activeElement === el || el.matches(':hover') ? el : null;
+      var el = items[i], hoverEl = hovering && (el.matches(':focus-visible') || el.matches(':hover')) ? el : null;
       el.style.transform = 'translate3d(' + (x * s).toFixed(1) + 'px,' + (y * s).toFixed(1) + 'px,0) ' +
         'scale(' + (s * (el === hoverEl ? 1.14 : 1)).toFixed(3) + ') rotateY(' + (-Math.sin(a) * 30).toFixed(1) + 'deg)';
       el.style.opacity = (0.22 + depth * 0.78).toFixed(2);
