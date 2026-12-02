@@ -244,7 +244,17 @@
     footer{padding:40px 24px 24px;}
   }
   @media (max-width:520px){
-    .grid{grid-template-columns:1fr;}
+    .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+    .card{padding:10px;gap:7px;border-radius:13px;}
+    .thumb{height:96px;}
+    .card .name{font-size:13px;line-height:1.25;}
+    .card .meta{font-size:11px;}
+    .card .bottom{flex-wrap:wrap;gap:6px;}
+    .card .price{font-size:14.5px;}
+    .stock{font-size:10px;padding:4px 7px;}
+    .pick-btn{font-size:12px;padding:9px 6px;margin-top:2px;}
+    .cat-chip{font-size:10px;}
+    .card.sold-out .thumb::after{font-size:14px;letter-spacing:1px;padding:2px 8px 1px;}
     .foot-grid{grid-template-columns:1fr;}
   }
 
@@ -258,10 +268,16 @@
   .orbit-floor{position:absolute;left:50%;top:50%;width:1100px;height:300px;margin:-150px 0 0 -550px;pointer-events:none;
     border-radius:50%;border:1px solid rgba(140,28,63,0.22);
     background:radial-gradient(ellipse at center,rgba(140,28,63,0.10) 0%,rgba(140,28,63,0) 65%);}
-  .orbit-item{position:absolute;left:50%;top:50%;width:120px;height:150px;margin:-75px 0 0 -60px;
-    display:flex;align-items:flex-end;justify-content:center;will-change:transform,opacity;pointer-events:none;}
+  .orbit-item{position:absolute;left:50%;top:50%;width:150px;height:180px;margin:-90px 0 0 -75px;padding:0 0 26px;
+    display:flex;align-items:flex-end;justify-content:center;will-change:transform,opacity;
+    background:none;border:none;cursor:pointer;color:var(--text);font-family:inherit;}
+  .orbit-item:focus-visible{outline:2px solid var(--accent);outline-offset:6px;border-radius:14px;}
+  .orbit-cap{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);white-space:nowrap;
+    font-size:12px;font-weight:700;letter-spacing:0.3px;color:var(--text-muted);padding:5px 11px;border-radius:999px;
+    background:rgba(20,16,19,0.85);border:1px solid var(--line);transition:color .25s,border-color .25s,background .25s;}
+  .orbit-item:hover .orbit-cap,.orbit-item:focus-visible .orbit-cap{color:var(--text);background:var(--accent);border-color:var(--accent);}
   .orbit-item img{max-width:100%;max-height:100%;object-fit:contain;mix-blend-mode:lighten;-webkit-user-drag:none;}
-  .orbit-item::after{content:"";position:absolute;left:12%;right:12%;bottom:-10px;height:16px;border-radius:50%;
+  .orbit-item::after{content:"";position:absolute;left:12%;right:12%;bottom:14px;height:16px;border-radius:50%;
     background:radial-gradient(ellipse at center,rgba(140,28,63,0.55) 0%,rgba(140,28,63,0) 70%);}
 
   /* ===== 3D: наклон карточек за курсором ===== */
@@ -284,9 +300,10 @@
   @media (max-width:1000px){
     .hero{min-height:0;flex-direction:column;flex-wrap:nowrap;gap:0;padding-bottom:20px;}
     .hero-content::before{inset:-30px -10px;}
-    .orbit{position:relative;inset:auto;width:calc(100% + 48px);margin:10px -24px 0;height:250px;flex-shrink:0;overflow:hidden;}
+    .orbit{position:relative;inset:auto;width:calc(100% + 48px);margin:10px -24px 0;height:340px;flex-shrink:0;overflow:hidden;}
     .orbit-floor{width:420px;height:120px;margin:-60px 0 0 -210px;}
-    .orbit-item{width:84px;height:108px;margin:-54px 0 0 -42px;}
+    .orbit-item{width:90px;height:118px;margin:-59px 0 0 -45px;padding-bottom:24px;}
+    .orbit-cap{font-size:11px;padding:4px 9px;}
   }
   @media (prefers-reduced-motion:reduce){
     .card,.card .thumb img{transition:none;}
@@ -295,7 +312,7 @@
 
   /* ===== Шрифт заголовков: Oswald подставляет кириллицу к Bebas Neue ===== */
   h1,.cat-head h2,.cart-title{text-transform:uppercase;font-weight:600;}
-  h1{font-size:84px;line-height:0.94;letter-spacing:0.5px;}
+  h1{font-size:84px;line-height:1.04;letter-spacing:0.5px;}
   .cat-head h2{font-size:48px;}
   html{scroll-behavior:smooth;}
 
@@ -304,9 +321,9 @@
   #gate .box{transition:transform .6s cubic-bezier(.5,0,.75,0),opacity .45s ease;}
   #gate.leaving{background:rgba(5,4,5,0);opacity:0;pointer-events:none;}
   #gate.leaving .box{transform:rotateX(-38deg) translateZ(-260px) translateY(40px);opacity:0;}
-  .h1-line{display:block;overflow:hidden;padding:0.14em 0 0.04em;margin-top:-0.14em;}
+  .h1-line{display:block;overflow:hidden;padding:0.1em 0 0.04em;margin-top:-0.1em;}
   .h1-line > span{display:inline-block;}
-  .intro .h1-line > span{transform:translateY(105%) rotateX(-40deg);transform-origin:50% 100%;opacity:0;}
+  .intro .h1-line > span{transform:translateY(105%);opacity:0;}
   .intro .hero p,.intro .cta-row{opacity:0;transform:translateY(16px);}
   .intro-run .h1-line > span{transition:transform 1s cubic-bezier(.16,1,.3,1),opacity .6s ease;}
   .intro-run .h1-line:nth-child(2) > span{transition-delay:.12s;}
@@ -340,6 +357,8 @@
   /* ===== Полёт в корзину ===== */
   .fly{position:fixed;left:0;top:0;z-index:400;pointer-events:none;width:64px;height:64px;margin:-32px 0 0 -32px;
     display:flex;align-items:center;justify-content:center;will-change:transform,opacity;}
+  .fly.big{width:96px;height:96px;margin:-48px 0 0 -48px;}
+  header.lift{z-index:260;}
   .fly img{max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 8px 14px rgba(0,0,0,0.6));}
   .fly.orb{width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--accent);
     box-shadow:0 0 18px 4px rgba(140,28,63,0.8);}
@@ -1019,31 +1038,43 @@ render();
   orbit.innerHTML = '<div class="orbit-floor"></div>';
   hero.appendChild(orbit);
 
-  // по нескольку товаров с фото и в наличии из каждой категории
-  var picks = [], per = {liquids:5, disposables:3, pods:2, pouches:2};
-  Object.keys(per).forEach(function(cat){
-    var n = 0;
-    (PRODUCTS[cat] || []).forEach(function(it){
-      if (n < per[cat] && it.img && !isSoldOut(it)){ picks.push(it); n++; }
-    });
+  // по одному товару из каждого раздела — выбраны объёмные фото; если товара нет, берётся первый в наличии с фото
+  var FEATURED = {liquids:'BJORN ZLOY', disposables:'ELF BAR GH 23000', pods:'VAPORESSO XROS 6 MINI',
+                  parts:'Испаритель Geekvape B. Mesh Coil', pouches:'МОНАШКА & ISTERIKA'};
+  var picks = [];
+  CATEGORIES.forEach(function(cat){
+    var list = PRODUCTS[cat.id] || [], want = FEATURED[cat.id], it = null;
+    list.forEach(function(x){ if (!it && want && x.name.indexOf(want) === 0 && x.img && !isSoldOut(x)) it = x; });
+    list.forEach(function(x){ if (!it && x.img && !isSoldOut(x)) it = x; });
+    if (it) picks.push({item: it, cat: cat});
   });
-  // чередуем категории по кругу
-  var buckets = {}; picks.forEach(function(it){ var c = activeCatOf(it); (buckets[c] = buckets[c] || []).push(it); });
-  var mixed = [], more = true;
-  while (more){ more = false; Object.keys(buckets).forEach(function(c){ if (buckets[c].length){ mixed.push(buckets[c].shift()); more = true; } }); }
-  picks = mixed;
-  if (picks.length < 4){ orbit.remove(); return; }
+  if (picks.length < 3){ orbit.remove(); return; }
+  orbit.removeAttribute('aria-hidden');
 
-  var items = picks.map(function(it){
-    var el = document.createElement('div');
+  var items = picks.map(function(p){
+    var el = document.createElement('button');
+    el.type = 'button';
     el.className = 'orbit-item';
+    el.setAttribute('aria-label', 'Открыть раздел «' + p.cat.label + '»');
     var img = document.createElement('img');
-    img.src = it.img; img.alt = ''; img.loading = 'eager'; img.draggable = false;
-    img.onerror = function(){ el.style.display = 'none'; };
-    el.appendChild(img);
+    img.src = p.item.img; img.alt = ''; img.loading = 'eager'; img.draggable = false;
+    img.onerror = function(){ imgFallback(img, p.cat.id); };
+    var cap = document.createElement('span');
+    cap.className = 'orbit-cap'; cap.textContent = p.cat.label;
+    el.appendChild(img); el.appendChild(cap);
+    el.addEventListener('click', function(){
+      if (justDragged) return;
+      setActive(p.cat.id);
+      document.getElementById('catalog').scrollIntoView({behavior: reduce ? 'auto' : 'smooth'});
+    });
+    el.addEventListener('mouseenter', function(){ hovering = true; });
+    el.addEventListener('mouseleave', function(){ hovering = false; });
+    el.addEventListener('focus', function(){ hovering = true; });
+    el.addEventListener('blur', function(){ hovering = false; });
     orbit.appendChild(el);
     return el;
   });
+  var hovering = false, justDragged = false;
 
   var floor = orbit.querySelector('.orbit-floor');
   var N = items.length, angle = 0, vel = 0, auto = 0.11; // рад/с
@@ -1053,10 +1084,9 @@ render();
     var w = orbit.clientWidth, h = orbit.clientHeight;
     mobile = window.innerWidth <= 1000;
     cx = w / 2; cy = h / 2;
-    N = mobile ? Math.min(7, items.length) : items.length;
-    items.forEach(function(el, i){ el.style.visibility = i < N ? '' : 'hidden'; });
-    if (mobile){ R = Math.min(165, w * 0.4); K = 0.3; P = 900; }
-    else { R = Math.min(560, w * 0.42); K = 0.4; P = 2400; }
+    N = items.length;
+    if (mobile){ R = Math.min(150, w * 0.37); K = 0.5; P = 1000; }
+    else { R = Math.min(500, w * 0.39); K = 0.42; P = 2200; }
     floor.style.transform = 'scale(' + (R * 2.08 / floor.offsetWidth) + ',' + (R * 2.08 * K / floor.offsetHeight) + ')';
   }
 
@@ -1068,30 +1098,36 @@ render();
       var s = P / (P - z);
       var y = z * k;
       var depth = (z + R) / (2 * R);           // 0 — дальний, 1 — ближний
-      var el = items[i];
+      var el = items[i], hoverEl = document.activeElement === el || el.matches(':hover') ? el : null;
       el.style.transform = 'translate3d(' + (x * s).toFixed(1) + 'px,' + (y * s).toFixed(1) + 'px,0) ' +
-        'scale(' + (s * (mobile ? 0.95 : 1.05)).toFixed(3) + ') rotateY(' + (-Math.sin(a) * 34).toFixed(1) + 'deg)';
-      el.style.opacity = (0.16 + depth * 0.84).toFixed(2);
+        'scale(' + (s * (el === hoverEl ? 1.14 : 1)).toFixed(3) + ') rotateY(' + (-Math.sin(a) * 30).toFixed(1) + 'deg)';
+      el.style.opacity = (0.22 + depth * 0.78).toFixed(2);
       el.style.zIndex = Math.round(depth * 100);
+      el.lastChild.style.opacity = depth > 0.45 ? Math.min(1, (depth - 0.45) * 5).toFixed(2) : '0';
     }
   }
 
   // перетаскивание — крутим кольцо рукой
-  var dragging = false, lastX = 0, lastT = 0;
+  var dragging = false, pressed = false, downX = 0, lastX = 0, lastT = 0;
   orbit.addEventListener('pointerdown', function(e){
-    dragging = true; lastX = e.clientX; lastT = performance.now(); vel = 0;
-    orbit.classList.add('dragging');
-    try { orbit.setPointerCapture(e.pointerId); } catch(_){}
+    pressed = true; justDragged = false; downX = lastX = e.clientX; lastT = performance.now();
   });
   orbit.addEventListener('pointermove', function(e){
-    if (!dragging) return;
+    if (!pressed) return;
+    if (!dragging){
+      if (Math.abs(e.clientX - downX) < 7) return;
+      dragging = true; justDragged = true; vel = 0;
+      orbit.classList.add('dragging');
+      try { orbit.setPointerCapture(e.pointerId); } catch(_){}
+    }
     var now = performance.now(), dx = e.clientX - lastX, dt = Math.max(1, now - lastT);
     var d = dx / (R * 1.6);
     angle += d; vel = d / dt * 1000;
     lastX = e.clientX; lastT = now;
     if (reduce) draw();
   });
-  function endDrag(){ dragging = false; orbit.classList.remove('dragging'); }
+  function endDrag(){ pressed = false; dragging = false; orbit.classList.remove('dragging');
+    setTimeout(function(){ justDragged = false; }, 0); }
   orbit.addEventListener('pointerup', endDrag);
   orbit.addEventListener('pointercancel', endDrag);
 
@@ -1108,7 +1144,7 @@ render();
     if (!visible || document.hidden) return;
     var dt = prev ? Math.min(0.05, (t - prev) / 1000) : 0; prev = t;
     if (!dragging){
-      vel += (auto - vel) * Math.min(1, dt * 1.8);   // инерция возвращается к спокойному вращению
+      vel += ((hovering ? 0 : auto) - vel) * Math.min(1, dt * (hovering ? 6 : 1.8));   // инерция возвращается к спокойному вращению
       angle += vel * dt;
     }
     tilt += (tiltT - tilt) * Math.min(1, dt * 4);
@@ -1236,7 +1272,7 @@ render();
   var baseAdd = cartAdd;
   cartAdd = function(item, flavor, qty, silent){
     var r = baseAdd.apply(this, arguments);
-    if (!silent) flyToCart(item);
+    flyToCart(item);
     return r;
   };
   function flyToCart(item){
@@ -1246,23 +1282,33 @@ render();
       count.classList.remove('bump'); cartBtn.classList.remove('wiggle'); count.offsetWidth;
       count.classList.add('bump'); cartBtn.classList.add('wiggle');
     }
+    var fromModal = flavorOverlay.classList.contains('open');
+    // поднимаем шапку над затемнением окна, чтобы был виден полёт в корзину
+    var hdr = document.querySelector('header');
+    if (fromModal){ hdr.classList.add('lift'); clearTimeout(hdr._liftT); hdr._liftT = setTimeout(function(){ hdr.classList.remove('lift'); }, reduce ? 900 : 1500); }
     if (reduce || !lastClick){ pop(); return; }
     var to = cartBtn.getBoundingClientRect();
     var tx = to.left + to.width / 2, ty = to.top + to.height / 2;
-    var card = lastClick.t && lastClick.t.closest && lastClick.t.closest('.card');
+    var card = !fromModal && lastClick.t && lastClick.t.closest && lastClick.t.closest('.card');
     var srcImg = card && card.querySelector('.thumb img');
     var fly = document.createElement('div');
     var sx = lastClick.x, sy = lastClick.y;
-    if (srcImg){
-      var ir = srcImg.getBoundingClientRect();
-      sx = ir.left + ir.width / 2; sy = ir.top + ir.height / 2;
-      fly.className = 'fly';
-      var im = document.createElement('img'); im.src = srcImg.currentSrc || srcImg.src; fly.appendChild(im);
+    if (fromModal){
+      var br = document.getElementById('fm-add').getBoundingClientRect();
+      sx = br.left + br.width / 2; sy = br.top + br.height / 2;
+    }
+    var src = srcImg ? (srcImg.currentSrc || srcImg.src) : (item.img || '');
+    if (srcImg){ var ir = srcImg.getBoundingClientRect(); sx = ir.left + ir.width / 2; sy = ir.top + ir.height / 2; }
+    if (src){
+      fly.className = 'fly' + (fromModal ? ' big' : '');
+      var im = document.createElement('img'); im.src = src;
+      im.onerror = function(){ fly.className = 'fly orb'; im.remove(); };
+      fly.appendChild(im);
     } else {
       fly.className = 'fly orb';
     }
     body.appendChild(fly);
-    var dur = 750, t0 = performance.now();
+    var dur = fromModal ? 900 : 750, t0 = performance.now();
     var cx = (sx + tx) / 2, cy = Math.min(sy, ty) - 160;    // вершина дуги
     function step(now){
       var t = Math.min(1, (now - t0) / dur);
