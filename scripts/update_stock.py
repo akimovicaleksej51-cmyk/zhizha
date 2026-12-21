@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Ежедневное обновление остатков и ассортимента сайта по каталогу vapeopt.site.
+Регулярное (каждый час) обновление остатков и ассортимента сайта по каталогу vapeopt.site.
 
 Что делает:
   1. Скачивает каталог vapeopt.site (магазин на Tilda) через его API.
@@ -13,7 +13,7 @@
      добавляются с наценкой по правилам ниже и пометкой «новинка».
   Товары, которые не нужны на сайте, хранятся в source_map.json с ключом «_skip|…» —
   они не обновляются и не добавляются заново.
-  4. Пишет отчёт (report.md); если есть новинки или проблемы — new_items.md для уведомления.
+  4. Пишет отчёт (report.md); если есть новинки — new_items.md для уведомления.
 
 Запуск: python3 scripts/update_stock.py [--dry-run] [--source p1.json p2.json ...]
 Только стандартная библиотека Python 3.
@@ -312,7 +312,7 @@ def main():
     report = '\n'.join(rep) + '\n'
     print(report)
     open(os.path.join(ROOT, 'report.md'), 'w', encoding='utf-8').write(report)
-    if new_items or missing:
+    if new_items:   # уведомление только о новинках, чтобы не было писем каждый час
         open(os.path.join(ROOT, 'new_items.md'), 'w', encoding='utf-8').write(report)
 
     if args.dry_run:
