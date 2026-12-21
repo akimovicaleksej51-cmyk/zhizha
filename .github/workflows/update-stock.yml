@@ -20,7 +20,7 @@ jobs:
     env:
       TZ: Europe/Minsk
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Обновить остатки
         run: python3 scripts/update_stock.py
