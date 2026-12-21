@@ -1,5 +1,4 @@
 {
- "liquids|Бустер|20mg": 904860303622,
  "liquids|PODONKI THE CREW|20mg (Extra Hard)": 117578089946,
  "liquids|PIXEL|20mg": 976440327651,
  "liquids|Freeze Monkey Max Flavor|20mg (Strong)": 343121918481,
@@ -177,5 +176,6 @@
  "pouches|ISTERIKA x ГРЕХ|190mg": 539853002802,
  "pouches|ICEBURN White Portion|": 823109488526,
  "pouches|ICEBURN Ice Cool|": 446312402796,
- "pouches|GLITCH ultra strong|200mg": 109289564302
+ "pouches|GLITCH ultra strong|200mg": 109289564302,
+ "_skip|liquids|Бустер|20mg": 904860303622
 }
