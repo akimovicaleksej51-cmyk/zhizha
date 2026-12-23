@@ -424,6 +424,49 @@
     .filter-chips::-webkit-scrollbar{display:none;}
     .fchip{font-size:12px;padding:6px 11px;}
   }
+
+  /* ===== Новогоднее оформление (включается само с 1 декабря по 14 января) ===== */
+  body.xmas{--snowcap:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 30' preserveAspectRatio='none'%3E%3Cpath fill='%23f7f9fc' d='M2 14C2 6 10 3 18 5C24 1 34 1 40 4C48 0 60 1 66 4C74 1 86 2 92 6C98 8 99 13 97 16C96 19 93 18 92 21C91 25 87 25 87 21C86 18 80 19 74 18C70 18 69 24 65 24C61 24 62 18 56 18L38 18C33 18 33 27 28 27C23 27 25 18 18 18C12 18 10 20 7 19C3 18 2 17 2 14Z'/%3E%3Cpath fill='%23dde5ef' d='M4 15C10 17 20 15 30 16C44 17 60 15 74 16C84 16 92 15 96 15C95 17 93 18 92 20C91 23 88 23 87 20C86 17 80 18 74 17C70 17 69 22 65 22C62 22 62 17 56 17L38 17C33 17 33 25 28 25C24 25 25 17 18 17C12 17 10 19 7 18C5 17.5 4 16.5 4 15Z'/%3E%3C/svg%3E");}
+  body.xmas .logo,body.xmas .icon-btn,body.xmas .cta-primary{position:relative;}
+  body.xmas .logo::before{content:"";position:absolute;left:-7px;top:-8px;width:54px;height:15px;background:var(--snowcap) no-repeat center/100% 100%;pointer-events:none;
+    filter:drop-shadow(0 2px 2px rgba(0,0,0,0.35));}
+  body.xmas .icon-btn::before{content:"";position:absolute;left:50%;top:-1px;width:28px;height:11px;margin-left:-14px;background:var(--snowcap) no-repeat center/100% 100%;pointer-events:none;}
+  body.xmas .cta-primary::before{content:"";position:absolute;left:6px;right:6px;top:-9px;height:17px;background:var(--snowcap) no-repeat center/100% 100%;pointer-events:none;
+    filter:drop-shadow(0 2px 2px rgba(0,0,0,0.35));}
+  body.xmas .card::after{content:"";position:absolute;left:14px;top:-5px;width:36%;max-width:110px;height:21px;background:var(--snowcap) no-repeat center/100% 100%;pointer-events:none;
+    filter:drop-shadow(0 2px 2px rgba(0,0,0,0.3));}
+  body.xmas .sold-toggle{position:relative;}
+
+  /* гирлянда под шапкой */
+  .garland{position:absolute;left:0;right:0;bottom:-15px;height:18px;pointer-events:none;overflow:visible;}
+  .garland svg{display:block;width:100%;height:18px;overflow:visible;}
+  .garland .bulb{transform-box:fill-box;transform-origin:center;}
+  .garland .b-acc{fill:#b8325c;}
+  .garland .b-cream{fill:#f5f1ea;}
+  .garland .glow-acc{fill:#b8325c;opacity:.45;filter:blur(3px);}
+  .garland .glow-cream{fill:#f5f1ea;opacity:.35;filter:blur(3px);}
+  @keyframes twinkle{0%,100%{opacity:1;}50%{opacity:.35;}}
+  .garland .tw1{animation:twinkle 2.4s ease-in-out infinite;}
+  .garland .tw2{animation:twinkle 2.4s ease-in-out 1.2s infinite;}
+
+  /* поздравление на главном экране */
+  .xmas-badge{display:inline-flex;align-items:center;gap:8px;margin:0 0 22px;padding:7px 14px 7px 11px;border-radius:999px;
+    font-size:13.5px;font-weight:600;color:var(--text);background:rgba(140,28,63,0.22);border:1px solid rgba(140,28,63,0.55);}
+  .xmas-badge svg{flex:0 0 auto;}
+  .intro .xmas-badge{opacity:0;transform:translateY(-10px);}
+  .intro-run .xmas-badge{transition:opacity .8s ease .3s,transform .8s cubic-bezier(.16,1,.3,1) .3s;}
+
+  /* снегопад */
+  .snow{position:absolute;inset:0;z-index:1;pointer-events:none;}
+
+  @media (max-width:520px){
+    body.xmas .card::after{left:10px;top:-4px;height:16px;width:44%;}
+    .xmas-badge{font-size:12.5px;margin-bottom:16px;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .garland .tw1,.garland .tw2{animation:none;}
+    .intro .xmas-badge{opacity:1;transform:none;}
+  }
 </style>
 </head>
 <body>
@@ -1493,6 +1536,95 @@ render();
     }
     requestAnimationFrame(step);
   }
+})();
+
+// ===== Новогоднее оформление: с 1 декабря по 14 января (проверка: ?xmas=1 / ?xmas=0) =====
+(function(){
+  var d = new Date(), m = d.getMonth(), day = d.getDate();
+  var on = m === 11 || (m === 0 && day <= 14);
+  var qs = location.search;
+  if (/[?&]xmas=1/.test(qs)) on = true;
+  if (/[?&]xmas=0/.test(qs)) on = false;
+  if (!on) return;
+  document.body.classList.add('xmas');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var year = m === 11 ? d.getFullYear() + 1 : d.getFullYear();
+  var FLAKE = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#f5f1ea" stroke-width="1.8" stroke-linecap="round"><path d="M12 2v20M4.2 6.5l15.6 11M4.2 17.5l15.6-11M9.5 3.8 12 6l2.5-2.2M9.5 20.2 12 18l2.5 2.2M3 10.3l3.3.6-1 3.2M21 10.3l-3.3.6 1 3.2"/></svg>';
+
+  // поздравление над заголовком
+  var hc = document.querySelector('.hero-content'), h1 = hc && hc.querySelector('h1');
+  if (h1){
+    var badge = document.createElement('div');
+    badge.className = 'xmas-badge';
+    badge.innerHTML = FLAKE + '<span>' + (m === 11 ? 'С наступающим ' + year + ' годом!' : 'С Новым ' + year + ' годом!') + '</span>';
+    hc.insertBefore(badge, h1);
+  }
+
+  // гирлянда под шапкой
+  var header = document.querySelector('header');
+  var gar = document.createElement('div');
+  gar.className = 'garland'; gar.setAttribute('aria-hidden', 'true');
+  header.appendChild(gar);
+  function drawGarland(){
+    var w = header.clientWidth, step = window.innerWidth <= 520 ? 46 : 64;
+    var n = Math.max(4, Math.round(w / step)), seg = w / n, path = 'M0 2', bulbs = '';
+    for (var i = 0; i < n; i++){
+      var x0 = i * seg, x1 = x0 + seg, cx = x0 + seg / 2;
+      path += ' Q' + cx.toFixed(1) + ' 12 ' + x1.toFixed(1) + ' 2';
+      var acc = i % 2 === 0, tw = (i % 4 < 2) ? 'tw1' : 'tw2';
+      var by = 7.6;
+      bulbs += '<g class="bulb ' + tw + '">' +
+        '<circle class="' + (acc ? 'glow-acc' : 'glow-cream') + '" cx="' + cx.toFixed(1) + '" cy="' + (by + 4) + '" r="5.5"/>' +
+        '<rect x="' + (cx - 1.6).toFixed(1) + '" y="' + by + '" width="3.2" height="2.4" rx=".6" fill="#3a2a30"/>' +
+        '<ellipse class="' + (acc ? 'b-acc' : 'b-cream') + '" cx="' + cx.toFixed(1) + '" cy="' + (by + 6) + '" rx="2.7" ry="3.6"/></g>';
+    }
+    gar.innerHTML = '<svg viewBox="0 0 ' + w + ' 18" preserveAspectRatio="none"><path d="' + path + '" fill="none" stroke="#4a3238" stroke-width="1.2"/>' + bulbs + '</svg>';
+  }
+  drawGarland();
+  window.addEventListener('resize', drawGarland);
+
+  // снегопад
+  if (reduce) return;
+  var hero = document.querySelector('.hero');
+  if (!hero) return;
+  var cv = document.createElement('canvas');
+  cv.className = 'snow'; cv.setAttribute('aria-hidden', 'true');
+  hero.insertBefore(cv, hero.firstChild);
+  var ctx = cv.getContext('2d'), flakes = [], W = 0, H = 0, dpr = 1;
+  function size(){
+    dpr = Math.min(2, window.devicePixelRatio || 1);
+    W = hero.clientWidth; H = hero.clientHeight;
+    cv.width = W * dpr; cv.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var want = Math.min(80, Math.round(W * H / 14000));
+    while (flakes.length < want) flakes.push(mk(true));
+    flakes.length = want;
+  }
+  function mk(anyY){
+    var r = 0.8 + Math.random() * 2.2;
+    return {x: Math.random() * W, y: anyY ? Math.random() * H : -6, r: r,
+            vy: 18 + r * 14 + Math.random() * 10, sway: 8 + Math.random() * 18, ph: Math.random() * 6.28,
+            a: 0.35 + Math.random() * 0.5};
+  }
+  var prev = 0, heroVisible = true;
+  if ('IntersectionObserver' in window) new IntersectionObserver(function(e){ heroVisible = e[0].isIntersecting; }).observe(hero);
+  function frame(t){
+    if (document.hidden || !heroVisible){ prev = 0; requestAnimationFrame(frame); return; }
+    var dt = prev ? Math.min(0.05, (t - prev) / 1000) : 0; prev = t;
+    ctx.clearRect(0, 0, W, H);
+    for (var i = 0; i < flakes.length; i++){
+      var f = flakes[i];
+      f.y += f.vy * dt; f.ph += dt * 0.9;
+      var x = f.x + Math.sin(f.ph) * f.sway;
+      if (f.y > H + 6){ flakes[i] = mk(false); continue; }
+      ctx.globalAlpha = f.a;
+      ctx.fillStyle = '#f5f1ea';
+      ctx.beginPath(); ctx.arc(x, f.y, f.r, 0, 6.2832); ctx.fill();
+    }
+    requestAnimationFrame(frame);
+  }
+  size(); window.addEventListener('resize', size);
+  requestAnimationFrame(frame);
 })();
 </script>
 </body>
